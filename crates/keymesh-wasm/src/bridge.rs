@@ -2083,7 +2083,7 @@ mod tests {
                 .expose()
                 .chars()
                 .count(),
-            24
+            32
         );
         assert_eq!(
             gen_password("strong", 0, "")
@@ -2091,7 +2091,7 @@ mod tests {
                 .expose()
                 .chars()
                 .count(),
-            32
+            64
         );
         assert!(gen_password("x", 0, "").is_err());
         assert!(gen_password("", 4, "ab").is_err());

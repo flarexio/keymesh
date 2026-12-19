@@ -105,6 +105,9 @@ jobs:
       - run: npm ci
       # Shipped (runtime) dependencies only; fails on high or critical.
       - run: npm audit --omit=dev --audit-level=high
+      # Build and test tools too: they don't ship, but they run here and on
+      # developer machines. Fails on critical only.
+      - run: npm audit --audit-level=critical
       - run: npm run build:wasm
       - run: npm run typecheck
       - run: npm run build
