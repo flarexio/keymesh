@@ -973,7 +973,7 @@ impl Session {
         let mut out: Vec<Summary> = self
             .v()?
             .items()
-            .filter(|i| k.map_or(true, |k| i.kind() == k) && matches(i, &q))
+            .filter(|i| k.is_none_or(|k| i.kind() == k) && matches(i, &q))
             .map(|i| Summary {
                 id: i.id.to_string(),
                 kind: i.kind().as_str(),

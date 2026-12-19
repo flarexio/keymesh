@@ -2,7 +2,7 @@
 name = "keymesh"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.85"
 description = "Local-first encrypted vault core (M1 foundation, not production ready)"
 license = "UNLICENSED"
 publish = false
@@ -18,7 +18,7 @@ native = ["dep:tempfile", "dep:clap", "dep:rpassword"]
 
 [dependencies]
 chacha20poly1305 = "0.10"
-ed25519-dalek = "2"
+ed25519-dalek = "3"
 hmac = "0.12"
 sha1 = "0.10"
 sha2 = "0.10"
