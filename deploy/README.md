@@ -69,7 +69,7 @@ The preferred way to update `web`: a **release tag** (`vMAJOR.MINOR.PATCH`, e.g.
 - **A `v*` tag that is not `vMAJOR.MINOR.PATCH`** (e.g. `v1.0.0-rc.1`) fails the image legs and publishes nothing.
 - **Concurrency:** a newer push to a pull request cancels its older run. Tag, `main`, branch and dispatch runs are never cancelled.
 - **Caches:** `Swatinem/rust-cache` in `rust` and in `web`'s WASM build, saved only by pushes to branches. On a tag, `web` (which builds the released bundle) restores no Rust or npm cache, and the image and `manifest` jobs never use caches.
-- **Dependency audits:** `rust` runs `cargo audit` (cargo-audit 0.23.0, `cargo install --locked`) on `Cargo.lock` and `web` runs `npm audit --omit=dev --audit-level=high`. Either fails the run on a vulnerability; there is no ignore list.
+- **Dependency audits:** `rust` runs `cargo audit` (cargo-audit 0.23.0, `cargo install --locked`) on `Cargo.lock` and `web` runs `npm audit --omit=dev --audit-level=high` (what ships) and `npm audit --audit-level=critical` (development tools included). Each fails the run on a vulnerability; there is no ignore list.
 - **Checkouts** never persist the job token (`persist-credentials: false` on every `actions/checkout`).
 
 **Release flow.**
