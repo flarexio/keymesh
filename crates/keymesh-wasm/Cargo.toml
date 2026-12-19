@@ -2,7 +2,7 @@
 name = "keymesh-wasm"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.85"
 description = "Browser bridge for the Keymesh core (synthetic demo only, not production ready)"
 license = "UNLICENSED"
 publish = false
