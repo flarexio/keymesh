@@ -44,8 +44,8 @@ const ALL_TYPES = {
 
 /**
  * The web app's presets: every character type, one of each required. The
- * core validates and generates from these options; its own CLI profiles
- * (`src/generate.rs`) are separate and unchanged.
+ * core validates and generates from these options; its built-in CLI profiles
+ * (`src/generate.rs`) use the same lengths and rules.
  */
 export const PASSWORD_PRESETS: Readonly<Record<Exclude<PasswordPreset, 'custom'>, Readonly<PasswordOptions>>> = {
   default: Object.freeze({ length: 32, ...ALL_TYPES }),

@@ -63,14 +63,14 @@ fn generators() {
     let c = Ctx::new();
     assert_eq!(
         c.ok(&["gen", "password"], None).trim_end().chars().count(),
-        24
+        32
     );
     assert_eq!(
         c.ok(&["gen", "password", "--profile", "strong"], None)
             .trim_end()
             .chars()
             .count(),
-        32
+        64
     );
     let custom = c.ok(
         &[

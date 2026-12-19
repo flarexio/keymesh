@@ -33,9 +33,9 @@ pub const MIN_ENTROPY_BITS: f64 = 64.0;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PasswordProfile {
-    /// 24 characters, all four classes.
-    Default,
     /// 32 characters, all four classes.
+    Default,
+    /// 64 characters, all four classes.
     Strong,
 }
 
@@ -71,8 +71,8 @@ impl PasswordOptions {
     pub fn preset(p: PasswordProfile) -> Self {
         Self {
             length: match p {
-                PasswordProfile::Default => 24,
-                PasswordProfile::Strong => 32,
+                PasswordProfile::Default => 32,
+                PasswordProfile::Strong => 64,
             },
             lowercase: true,
             uppercase: true,
@@ -143,8 +143,8 @@ pub struct PasswordPolicy {
 impl PasswordPolicy {
     pub fn profile(p: PasswordProfile) -> Self {
         let length = match p {
-            PasswordProfile::Default => 24,
-            PasswordProfile::Strong => 32,
+            PasswordProfile::Default => 32,
+            PasswordProfile::Strong => 64,
         };
         Self::classes(length, &[LOWER, UPPER, DIGITS, SYMBOLS], true)
             .expect("built-in profiles are valid")
@@ -373,8 +373,8 @@ mod tests {
     #[test]
     fn profiles_have_expected_length_and_classes() {
         for (p, len) in [
-            (PasswordProfile::Default, 24),
-            (PasswordProfile::Strong, 32),
+            (PasswordProfile::Default, 32),
+            (PasswordProfile::Strong, 64),
         ] {
             let pol = PasswordPolicy::profile(p);
             for _ in 0..200 {
@@ -494,8 +494,8 @@ mod tests {
                 PasswordPolicy::profile(p)
             );
         }
-        assert_eq!(PasswordOptions::preset(PasswordProfile::Default).length, 24);
-        assert_eq!(PasswordOptions::preset(PasswordProfile::Strong).length, 32);
+        assert_eq!(PasswordOptions::preset(PasswordProfile::Default).length, 32);
+        assert_eq!(PasswordOptions::preset(PasswordProfile::Strong).length, 64);
     }
 
     #[test]
@@ -628,8 +628,8 @@ mod tests {
         let pol = PasswordPolicy::from_options(&PasswordOptions::preset(PasswordProfile::Default))
             .unwrap();
         let s = pol.summary();
-        assert_eq!((s.length, s.alphabet_size, s.classes), (24, 90, 4));
-        assert!((s.upper_bound_bits - 24.0 * 90f64.log2()).abs() < 1e-9);
+        assert_eq!((s.length, s.alphabet_size, s.classes), (32, 90, 4));
+        assert!((s.upper_bound_bits - 32.0 * 90f64.log2()).abs() < 1e-9);
     }
 
     #[test]
